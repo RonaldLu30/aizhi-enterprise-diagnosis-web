@@ -736,7 +736,7 @@ function quizComplete(){ const allDone = S.questions.every(q => S.answers[q.id] 
 // 作答状态：说不清→unknown；得分在中点及以上→strong，否则 weak（与后端 computeScores 口径一致）
 function answerState(q, key){ const opt = (q.options || []).find(o => o.key === key); if(!opt) return "skipped"; if(isUnknownOpt(opt)) return "unknown"; const scores = (q.options || []).map(o => typeof o.score === "number" ? o.score : null).filter(x => x != null); if(!scores.length) return "strong"; const mid = (Math.max.apply(null, scores) + Math.min.apply(null, scores)) / 2; return opt.score >= mid ? "strong" : "weak"; }
 // 构造回传给后端的已答摘要：题号 + 题干摘要 + 所选选项 + 状态
-function buildAnsweredSummary(){ return S.questions.filter(q => S.answers[q.id] !== undefined).map(q => { const key = S.answers[q.id]; const opt = (q.options || []).find(o => o.key === key); return { id: q.id, stem: String(q.stem || "").slice(0, 80), key: key, text: opt ? opt.text : "", state: answerState(q, key) }; }); }
+function buildAnsweredSummary(){ return S.questions.filter(q => S.answers[q.id] !== undefined).map(q => { const key = S.answers[q.id]; const opt = (q.options || []).find(o => o.key === key); return { id: q.id, stem: String(q.stem || "").slice(0, 80), key: key, text: opt ? opt.text : "", state: answerState(q, key), target: q.target, scope: q.scope, slot: q.slot, source_id: q.source_id, options: q.options, unknown: !!(opt && opt.unknown), not_applicable: !!(opt && opt.not_applicable) }; }); }
 function resetForNew(){ APP_TOKEN = Date.now(); S = blankState(); gen = { busy: false, error: null, progress: null, t0: 0 }; assess = { busy: false, error: null, quickBusy: false }; clearState(); }
 
 /* ---------- 入关登记（固定 5 题）状态 ---------- */
