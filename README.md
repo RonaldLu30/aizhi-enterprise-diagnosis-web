@@ -5,3 +5,6 @@
 访问：https://RonaldLu30.github.io/aizhi-enterprise-diagnosis-web/
 
 首次提交需要有后台仓库权限的个人访问令牌；令牌仅保留在页面内存。
+
+
+English assessment: https://ronaldlu30.github.io/aizhi-enterprise-diagnosis-web/en/
